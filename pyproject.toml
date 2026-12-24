@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "health-coach"
+version = "0.1.0"
+description = "100% local, privacy-first Personal Health & Fitness Coach backend (SQLite + FastMCP + Google Health Takeout ETL)"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2.0,<2.0.0",
+    "pydantic>=2.6.0,<3.0.0",
+    "python-dotenv>=1.0.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

@@ -1,0 +1,19 @@
+# Merge this block into your live %LOCALAPPDATA%\hermes\config.yaml (Windows)
+# or ~/.hermes/config.yaml under the top-level `mcp_servers:` key.
+# Ensure your llama-server endpoint is configured separately with:
+#   base_url: http://127.0.0.1:8080/v1
+#   model: local-coach
+# Single quotes keep Windows backslashes literal in YAML.
+
+mcp_servers:
+  health_coach:
+    command: '<PATH_TO_REPO>\.venv\Scripts\python.exe'
+    args:
+      - '-m'
+      - 'src.mcp_server.server'
+    env:
+      PYTHONPATH: '<PATH_TO_REPO>'
+      ATHLETE_TIMEZONE: 'UTC'
+      COACH_DB_PATH: '<PATH_TO_REPO>\data\coach.db'
+      LOG_DIR: '<PATH_TO_REPO>\logs'
+      PYTHONUNBUFFERED: '1'

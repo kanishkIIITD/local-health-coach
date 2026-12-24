@@ -1,0 +1,34 @@
+# --- Private Health Data (NEVER commit) ---
+ATHLETE_PROFILE.md
+data/takeouts/
+data/sample_schema/
+data/backups/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+
+# --- Secrets & Local Config ---
+.env
+.env.local
+
+# --- Logs ---
+logs/*.log
+!logs/.gitkeep
+
+# --- Python / Venv / Tooling ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+desktop.ini
